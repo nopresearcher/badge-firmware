@@ -24,3 +24,8 @@ the binary publicly is safe. Never commit the signing key.
 
 ## Source
 Built from the private `rtv-badge` repo (hardware + firmware). This repo holds only release artifacts.
+
+## Telemetry
+
+The badge's anonymous telemetry + opt-in prize backend lives in its own repo:
+**[badge-telemetry](https://github.com/nopresearcher/badge-telemetry)** (Cloudflare Worker + D1).
