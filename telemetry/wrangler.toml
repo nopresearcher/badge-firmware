@@ -1,0 +1,10 @@
+name = "badge-telemetry"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+# Create the DB with:  wrangler d1 create badge
+# then paste the printed database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "badge"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
