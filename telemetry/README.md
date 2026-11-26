@@ -10,8 +10,10 @@ what the server keeps.
 The badge only has Wi-Fi up during an OTA check (on boot and on a manual "Check for
 updates"). Right then it POSTs two small JSON bodies:
 
-- **Beacon** (`/v1/beacon`) — anonymous. `aid` is a random 16-byte id generated once and
-  stored in NVS; it is **not** the MAC. Fields: firmware version, hardware rev, battery
+- **Beacon** (`/v1/beacon`) — anonymous. `aid` is `SHA-256(chip MAC + salt)` truncated to 16 bytes — **not** the raw MAC, but
+  stable per chip so unique-badge counts survive an NVS wipe. The firmware and salt are
+  public, so a sniffed MAC can be recomputed into its `aid`: treat this as **pseudonymous,
+  not anonymous**. Fields: firmware version, hardware rev, battery
   mV/%, uptime, lifetime boot count, free heap. This is on by default and can be turned
   off in the badge's Firmware menu (**Telemetry: ON/OFF**).
 - **Score** (`/v1/score`) — keyed by a separate 6-char `reg_code`, also random per badge.
@@ -54,5 +56,5 @@ gh api repos/nopresearcher/badge-firmware/releases --jq \
 
 ## Privacy summary
 
-Random anon id (never the MAC) · opt-out in one tap · no IP/UA/network stored ·
+Stable hashed-MAC id, SHA-256(MAC+salt), never the raw MAC · opt-out in one tap · no IP/UA/network stored ·
 telemetry and prize datasets kept separate · HTTPS only · code is right here to audit.
